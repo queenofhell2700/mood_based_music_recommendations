@@ -5,6 +5,7 @@ function App(){
     const[text,setText]=useState("Sanjith Hegde");
     const[video,setVideo]=useState([]);
 
+    //ERROR WAS HERE
     /*const getVideo=async()=>{
         const res=await axios.post("http://localhost:5000/mood",
         {text:text});
@@ -14,7 +15,8 @@ function App(){
     const getVideo = async () => {
     try {
         // Changed from 5000 to 5005 to match your working API test
-        const res = await axios.post("http://localhost:5005/mood", { text: text });
+        //const res = await axios.post("http://localhost:5005/mood", { text: text });
+        const res= await axios.post("https://mood-based-music-recommendations.onrender.com/mood", { mood });
         
         console.log("Success! Data received:", res.data);
         setVideo(res.data); // This triggers the UI to show the videos
